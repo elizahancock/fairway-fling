@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Merry Fling-mas</title>
+<meta name="claude:search" content="An animated Christmas gift card with a golf theme. Tap the wrapped present on a snowy putting green and a golf ball flies out and drops into the hole, then a card opens with a play button for a golf game. Falling snow, twinkling tree lights and golf puns, like a digital holiday e-card.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: warm, playful, a little sparkly; one lovely object on one screen
+   IDEA: a Christmas card that is also a golf hole: the present is the tee shot
+   PICTURE: night putting green in the snow, a lit tree, a gift that launches a ball into the cup
+   COLOUR and TYPE: deep pine night, snow white, ribbon red, gold; Fraunces display + Nunito
+   LAYOUT: scene fills the screen, card rises over it after the ball drops */
+:root{color-scheme:dark;--night:#0c2a2a;--night2:#123b36;--snow:#f4f8f6;--red:#d6303c;--gold:#f2c14e;--ink:#f4f8f6;--muted:#b9d3cc}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:radial-gradient(120% 80% at 50% 0%,#1d4d46 0%,var(--night) 55%,#071b1c 100%);color:var(--ink);font:17px/1.5 Nunito,system-ui,sans-serif;overflow:hidden;-webkit-tap-highlight-color:transparent}
+h1,h2{font-family:Fraunces,Georgia,serif;margin:0;line-height:1.05;text-wrap:balance}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+#snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
+.stage{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding:max(18px,env(safe-area-inset-top)) 16px 0}
+.top{position:relative;z-index:2;text-align:center;margin-top:2vh}
+.top h1{font-size:clamp(34px,9vw,52px);font-weight:800;color:var(--snow);text-shadow:0 3px 18px rgba(0,0,0,.35)}
+.top h1 span{color:var(--gold)}
+.pun{min-height:1.6em;margin-top:8px;color:var(--muted);font-weight:700;font-size:17px;transition:opacity .5s}
+.scene{position:relative;z-index:2;width:min(100%,520px);flex:1;max-height:640px;margin-top:6px}
+.scene svg{width:100%;height:100%;display:block;overflow:visible}
+.hint{position:absolute;left:50%;bottom:20%;transform:translateX(-50%);background:rgba(7,27,28,.7);border:1px solid rgba(242,193,78,.5);color:var(--snow);font-weight:800;padding:10px 16px;border-radius:999px;white-space:nowrap;animation:pulse 1.6s ease-in-out infinite;pointer-events:none}
+@keyframes pulse{50%{transform:translateX(-50%) scale(1.06)}}
+#gift{cursor:pointer;transform-box:fill-box;transform-origin:50% 100%;animation:wiggle 2.2s ease-in-out infinite}
+#gift:focus{outline:none}#gift:focus-visible .hl{stroke:var(--gold)}
+@keyframes wiggle{0%,70%,100%{transform:rotate(0)}76%{transform:rotate(-5deg)}84%{transform:rotate(5deg)}92%{transform:rotate(-3deg)}}
+#lid{transform-box:fill-box;transform-origin:20% 100%;transition:transform .55s cubic-bezier(.3,1.6,.5,1)}
+.open #lid{transform:translate(-30px,-60px) rotate(-38deg)}
+.open #gift{animation:none}
+.twk{animation:tw 1.4s ease-in-out infinite}
+@keyframes tw{50%{opacity:.25}}
+#flagc{transform-box:fill-box;transform-origin:0 50%;animation:wave 2s ease-in-out infinite}
+@keyframes wave{50%{transform:skewY(-6deg) scaleX(.92)}}
+</style>
+<canvas id="snow"></canvas>
+<main class="stage">
+ <div class="top">
+  <h1>Merry <span>Fling</span>-mas</h1>
+  <div class="pun" id="pun">Have a ball this Christmas.</div>
+ </div>
+ <div class="scene">
+  <svg viewBox="0 0 400 520" aria-label="A snowy putting green at night with a lit Christmas tree, a flag, and a wrapped present">
+   <defs>
+    <radialGradient id="moon" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fffbe6"/><stop offset=".55" stop-color="#fff3c4" stop-opacity=".55"/><stop offset="1" stop-color="#fff3c4" stop-opacity="0"/></radialGradient>
+    <linearGradient id="hill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#cfe2dc"/></linearGradient>
+    <linearGradient id="green" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3f9a5c"/><stop offset="1" stop-color="#256f40"/></linearGradient>
+    <linearGradient id="box" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e5414c"/><stop offset="1" stop-color="#a81f2b"/></linearGradient>
+    <linearGradient id="tree" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f7a4a"/><stop offset="1" stop-color="#174a2c"/></linearGradient>
+    <radialGradient id="ballg" cx=".35" cy=".3" r=".7"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#cfd8d6"/></radialGradient>
+   </defs>
+   <circle cx="320" cy="70" r="60" fill="url(#moon)"/><circle cx="320" cy="70" r="22" fill="#fffbe6"/>
+   <g fill="#fff" opacity=".8"><circle cx="40" cy="40" r="1.4"/><circle cx="120" cy="22" r="1"/><circle cx="210" cy="56" r="1.3"/><circle cx="80" cy="110" r="1"/><circle cx="250" cy="18" r="1.2"/><circle cx="370" cy="150" r="1"/></g>
+   <path d="M-400 300 Q 120 210 260 250 T 800 230 V 2600 H -400 Z" fill="url(#hill)"/>
+   <path d="M-400 330 Q 140 280 800 320 V 2600 H -400 Z" fill="#e8f1ee"/>
+   <ellipse cx="250" cy="330" rx="120" ry="34" fill="url(#green)"/>
+   <ellipse cx="250" cy="330" rx="120" ry="34" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="3" stroke-dasharray="2 7"/>
+   <ellipse cx="282" cy="330" rx="9" ry="3.6" fill="#0b1f12"/>
+   <rect x="281" y="214" width="2.6" height="116" fill="#f4f8f6"/>
+   <g id="flagc"><path d="M283.6 216 L 330 230 L 283.6 246 Z" fill="var(--red)"/><text x="296" y="236" font-size="12" fill="#fff" font-family="Fraunces,serif" font-weight="800">★</text></g>
+   <g transform="translate(70 168)">
+    <rect x="34" y="150" width="14" height="22" fill="#6b4226"/>
+    <path d="M41 0 L 92 82 H 64 L 100 136 H 70 L 108 162 H -26 L 12 136 H -18 L 18 82 H -10 Z" fill="url(#tree)"/>
+    <path d="M41 -10 l4 9 10 1 -8 6 3 10 -9 -6 -9 6 3 -10 -8 -6 10 -1z" fill="var(--gold)"/>
+    <path d="M8 70 Q 41 92 78 66 M -6 120 Q 41 146 92 116 M 2 150 Q 41 166 84 148" stroke="#f2c14e" stroke-width="2" fill="none" opacity=".7"/>
+    <g id="lights"></g>
+   </g>
+   <ellipse cx="160" cy="402" rx="62" ry="10" fill="#0b2a26" opacity=".18"/>
+   <g id="gift" role="button" tabindex="0" aria-label="Open your present">
+    <rect x="108" y="330" width="104" height="70" rx="6" fill="url(#box)"/>
+    <rect x="152" y="330" width="16" height="70" fill="var(--gold)"/>
+    <g id="lid">
+     <rect x="100" y="312" width="120" height="22" rx="5" fill="#e5414c"/>
+     <rect x="152" y="312" width="16" height="22" fill="var(--gold)"/>
+     <path d="M160 312 C 132 284 120 304 158 312 M160 312 C 188 284 200 304 162 312" stroke="var(--gold)" stroke-width="7" fill="none" stroke-linecap="round"/>
+    </g>
+   </g>
+   <circle id="ball" cx="160" cy="352" r="7" fill="url(#ballg)" opacity="0"/>
+   <g id="conf"></g>
+  </svg>
+  <div class="hint" id="hint">Tap the present</div>
+ </div>
+</main>
+
+<style>
+.card{position:fixed;left:50%;bottom:max(18px,env(safe-area-inset-bottom));transform:translate(-50%,120%);width:min(92vw,420px);z-index:3;background:linear-gradient(180deg,#fbfdfc,#eaf3ef);color:#12302c;border-radius:24px;padding:24px 22px 20px;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.45);transition:transform .8s cubic-bezier(.2,1.2,.3,1)}
+.card.show{transform:translate(-50%,0)}
+.card::before{content:"";position:absolute;inset:8px;border:2px dashed rgba(214,48,60,.35);border-radius:18px;pointer-events:none}
+.card h2{font-size:clamp(28px,7vw,36px);font-weight:800;color:#12302c}
+.card h2 em{font-style:normal;color:var(--red)}
+.card p{margin:10px 0 0;color:#2d4c46}
+.card .from{font-family:Fraunces,serif;font-weight:600;font-size:18px;color:#1a5a3e;margin-top:12px}
+.play{display:inline-flex;align-items:center;justify-content:center;gap:10px;margin-top:16px;min-height:52px;padding:0 26px;border-radius:999px;background:linear-gradient(#66e6bd,#28a584);color:#05241b;font-weight:800;font-size:19px;text-decoration:none;box-shadow:0 4px 0 #146b53,0 10px 24px rgba(31,138,112,.35);position:relative;z-index:1}
+.play:active{transform:translateY(2px);box-shadow:0 2px 0 #146b53}
+.play:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.again{display:block;margin:12px auto 0;background:none;border:0;color:#1a5a3e;font:700 15px Nunito,sans-serif;text-decoration:underline;cursor:pointer;min-height:44px;position:relative;z-index:1}
+</style>
+<section class="card" id="card" aria-live="polite">
+ <h2>Merry Christmas, <em>Dhruv</em>!</h2>
+ <p>Your gift is a golf game made just for you: 15 holes across three courses, plus a 2-player match so we can play each other by text. Tee'd up and ready.</p>
+ <div class="from">Love, Eliza</div>
+ <a class="play" id="play" href="https://elizahancock.github.io/fairway-fling/">Play Fairway Fling</a>
+ <button class="again" id="again" type="button">Watch the shot again</button>
+</section>
+
+<script>
+{
+const NS='http://www.w3.org/2000/svg',$=id=>document.getElementById(id);
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// tree lights
+const L=[[10,76],[28,82],[50,80],[70,74],[0,124],[22,132],[46,134],[70,130],[90,120],[-10,152],[14,158],[40,160],[66,158],[92,152]],cols=['#f2c14e','#d6303c','#7fd3ff','#ffffff','#9bf0a8'];
+$('lights').innerHTML=L.map(([x,y],i)=>`<circle class="twk" cx="${x}" cy="${y}" r="3.2" fill="${cols[i%5]}" style="animation-delay:${(i*0.23)%1.4}s"/>`).join('');
+
+// rotating puns
+const P=['Have a ball this Christmas.','Hole-ly night, it’s finally here.','Jingle all the fairway.','You’re fore-ever my favorite player.','All I want for Christmas is a hole in one.','Yule love the putting green.','Tee’d up and ready for Christmas.','Let it snow, let it snow, let it go-lf.','Wishing you a birdie-ful holiday.'];
+let pi=0;const pun=$('pun');
+setInterval(()=>{pun.style.opacity=0;setTimeout(()=>{pi=(pi+1)%P.length;pun.textContent=P[pi];pun.style.opacity=1},500)},3200);
+
+// snow
+const cv=$('snow'),cx=cv.getContext('2d');let fl=[],W=0,H=0;
+function size(){const d=Math.min(2,devicePixelRatio||1);W=innerWidth;H=innerHeight;cv.width=W*d;cv.height=H*d;cx.setTransform(d,0,0,d,0,0);fl=Array.from({length:Math.round(W*H/9000)},()=>({x:Math.random()*W,y:Math.random()*H,r:.8+Math.random()*2.6,s:.3+Math.random()*1.1,w:Math.random()*6.28}))}
+size();addEventListener('resize',size);
+function snow(){cx.clearRect(0,0,W,H);cx.fillStyle='rgba(255,255,255,.85)';for(const f of fl){f.y+=f.s;f.w+=.02;f.x+=Math.sin(f.w)*.4;if(f.y>H+4){f.y=-4;f.x=Math.random()*W}cx.beginPath();cx.arc(f.x,f.y,f.r,0,6.283);cx.fill()}if(!reduce)requestAnimationFrame(snow)}
+snow();
+
+// the shot
+const gift=$('gift'),svg=gift.ownerSVGElement,ball=$('ball'),conf=$('conf'),card=$('card');let busy=false;
+function confetti(x,y){const cs=['#d6303c','#f2c14e','#ffffff','#66e6bd','#7fd3ff'];let h='';for(let i=0;i<46;i++){const a=Math.random()*6.283,v=40+Math.random()*90,dx=Math.cos(a)*v,dy=Math.sin(a)*v-60;h+=`<rect x="${x}" y="${y}" width="5" height="3" fill="${cs[i%5]}"><animateTransform attributeName="transform" type="translate" from="0 0" to="${dx.toFixed(1)} ${(dy+120).toFixed(1)}" dur="1.6s" fill="freeze"/><animate attributeName="opacity" from="1" to="0" begin=".9s" dur=".7s" fill="freeze"/></rect>`}conf.innerHTML=h}
+function shoot(){if(busy)return;busy=true;$('hint').style.display='none';card.classList.remove('show');svg.classList.add('open');conf.innerHTML='';
+ const x0=160,y0=330,x1=282,y1=329,T=reduce?1:1300,t0=performance.now();ball.setAttribute('opacity',1);
+ setTimeout(()=>{const step=now=>{let t=Math.min(1,(now-t0-300)/T);if(t<0)t=0;const e=t<.82?t/.82:1,x=x0+(x1-x0)*e,arc=Math.sin(Math.PI*Math.min(1,e))*150,y=y0+(y1-y0)*e-arc;
+   ball.setAttribute('cx',x.toFixed(1));ball.setAttribute('cy',(t>=.82?y1-2+(t-.82)/.18*4:y).toFixed(1));ball.setAttribute('r',(7-2.5*e).toFixed(2));
+   if(t<1)requestAnimationFrame(step);else{ball.setAttribute('opacity',0);confetti(282,320);setTimeout(()=>{card.classList.add('show');busy=false;$('play').focus({preventScroll:true})},500)}};requestAnimationFrame(step)},250)}
+gift.addEventListener('click',shoot);gift.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();shoot()}});
+$('again').addEventListener('click',()=>{card.classList.remove('show');svg.classList.remove('open');ball.setAttribute('cx',160);ball.setAttribute('cy',352);ball.setAttribute('r',7);setTimeout(shoot,500)});
+}
+</script>
+</body></html>
